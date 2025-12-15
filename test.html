@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>صفحة شخصية</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+  <style>
+    body {
+      font-family: "Cairo", sans-serif;
+      text-align: right;
+      direction: rtl;
+      background: linear-gradient(135deg, #ffffff, #e4e3e3);
+      margin: 0;
+      padding: 0;
+    }
+
+    main {
+      padding: 2rem;
+    }
+
+    h2,
+    h3 {
+      font-size: 1.2em;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      margin-bottom: 1.5rem;
+      color: #000000;
+      margin-right: 5px;
+    }
+    h2 img,
+    h3 img {
+      margin-right: 0.5rem;
+      width: 1.5em;
+      height: 1.5em;
+      margin-left: 0.7rem;
+    }
+
+    h3 {
+      font-size: 0.9em;
+      justify-content: flex-start;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      color: #585757;
+    }
+
+    h4 {
+      font-family: "Cairo", sans-serif;
+      margin: 0;
+      font-size: 3em;
+      color: #355e3b;
+      font-weight: 700;
+      text-align: center;
+      width: 100%;
+    }
+
+    h5 {
+      font-size: 0.7em;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      color: #585757;
+    }
+
+    h6 {
+      font-size: 1.2em;
+      justify-content: flex-start;
+      text-align: right;
+      color: #000000;
+      font-weight: 700;
+    }
+    h7 {
+      font-size: 1.4em;
+      justify-content: flex-start;
+      text-align: right;
+      color: #f44336;
+      font-weight: 700;
+    }
+
+    .buttons-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.3rem;
+      justify-items: center;
+      width: 100%;
+    }
+
+    .about-buttons-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      align-items: center;
+    }
+
+    .button {
+      font-family: "Cairo", sans-serif;
+      position: relative;
+      display: flex;
+      align-items: right;
+      justify-content: right;
+      padding: 0.8rem;
+      background: linear-gradient(45deg, #47824f, #355e3b);
+      color: #ffffff;
+      text-decoration: none;
+      border: none;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      font-size: 0.7em;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      white-space: nowrap;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .button:hover {
+      background: linear-gradient(45deg, #ffffff, #ffffff);
+      color: #355e3b;
+      transform: scale(1.02);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      border: 2px solid #355e3b;
+    }
+    button {
+      font-family: "Cairo", sans-serif;
+      position: relative;
+      padding: 2px 20px;
+      background: var(--color);
+      font-size: 19px;
+      font-weight: 500;
+      color: #ffffff;
+      border: 3px solid var(--color);
+      border-radius: 8px;
+      transition: all 0.3s ease-in-out;
+      cursor: pointer;
+    }
+    button {
+      font-family: "Cairo", sans-serif;
+      position: relative;
+      padding: 2px 20px;
+      background: var(--color);
+      font-size: 19px;
+      font-weight: 500;
+      color: #ffffff;
+      border: 3px solid var(--color);
+      border-radius: 8px;
+      box-shadow: 0 0 0 #355e3b;
+      transition: all 0.3s ease-in-out;
+      cursor: pointer;
+    }
+
+    .star-1 {
+      position: absolute;
+      top: 20%;
+      left: 20%;
+      width: 25px;
+      height: auto;
+      filter: drop-shadow(0 0 0 #355e3b);
+      z-index: -5;
+      transition: all 1s cubic-bezier(0.05, 0.83, 0.43, 0.96);
+    }
+
+    .star-2 {
+      position: absolute;
+      top: 45%;
+      left: 45%;
+      width: 15px;
+      height: auto;
+      filter: drop-shadow(0 0 0 #355e3b);
+      z-index: -5;
+      transition: all 1s cubic-bezier(0, 0.4, 0, 1.01);
+    }
+
+    button:hover {
+      background: transparent;
+      color: var(--color);
+      box-shadow: 0 0 25px #355e3b;
+    }
+
+    button:hover .star-1 {
+      position: absolute;
+      top: -80%;
+      left: -30%;
+      width: 25px;
+      height: auto;
+      filter: drop-shadow(0 0 10px #355e3b);
+      z-index: 2;
+    }
+
+    button:hover .star-2 {
+      position: absolute;
+      top: -25%;
+      left: 10%;
+      width: 15px;
+      height: auto;
+      filter: drop-shadow(0 0 10px #355e3b);
+      z-index: 2;
+    }
+
+    button:hover .stars {
+      display: block;
+      filter: drop-shadow(0 0 10px #355e3b);
+    }
+
+    .fil0 {
+      fill: #355e3b;
+    }
+    .button:hover img {
+      filter: invert(62%) sepia(33%) saturate(2012%) hue-rotate(60deg)
+        brightness(40%) contrast(111%);
+    }
+
+    .button img {
+      margin-right: 0.5rem;
+      width: 24px;
+      height: 24px;
+      margin-left: 0.5rem;
+    }
+
+    .empty-space {
+      height: 20px;
+      width: 100%;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 1rem;
+      box-sizing: border-box;
+    }
+
+    .icon {
+      text-decoration: none;
+      flex: 1;
+      max-width: 5.625rem;
+      height: auto;
+      aspect-ratio: 1/1;
+      border-radius: 14px;
+      background-color: #ebeaeab9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      box-shadow: hsla(0, 0%, 0%, 0.1) 0px 10px 15px -3px,
+        rgba(0, 0, 0, 0.05) 0px 4px 6px -2px;
+    }
+
+    .icon > i {
+      color: #355e3b;
+      font-size: 1.5rem;
+      transition: all 0.2s;
+    }
+
+    .icon:hover > i {
+      transform: scale(1.2);
+      color: #f1f1f1;
+    }
+
+    .icon:before {
+      background: var(--color);
+      content: "";
+      position: absolute;
+      width: 130%;
+      height: 130%;
+      left: -110%;
+      top: 80%;
+      transform: rotate(45deg);
+    }
+
+    .icon:hover:before {
+      animation: slide 0.7s forwards;
+    }
+
+    @keyframes slide {
+      50% {
+        left: 10%;
+        top: -40%;
+      }
+
+      100% {
+        left: -15%;
+        top: -15%;
+      }
+    }
+
+    .icon:has(.fa-instagram) {
+      --color: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7);
+    }
+
+    .icon:has(.fa-youtube) {
+      --color: linear-gradient(45deg, #ff0000, #ff4500);
+    }
+
+    .icon:has(.fa-facebook-f) {
+      --color: linear-gradient(45deg, #1877f2, #3b5998);
+    }
+
+    .icon:has(.fa-tiktok) {
+      --color: linear-gradient(45deg, #333333, #666666);
+    }
+
+    .centered-image {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 0.2rem;
+    }
+
+    .centered-image img {
+      max-width: 35%;
+      height: auto;
+    }
+
+    .pooopup {
+      display: none;
+      position: fixed;
+      z-index: 1;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+    .pooopup-content {
+      background-color: #fff;
+      margin: 15% auto;
+      padding: 20px;
+      border: 1px solid #888;
+      width: 80%;
+      max-width: 600px;
+      text-align: right;
+      direction: rtl;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .pooopup-content h3 {
+      margin-top: 0;
+    }
+    .pooopup-content ul {
+      padding-right: 20px;
+      text-align: right;
+    }
+    #closeBtn1 {
+      background-color: #f44336;
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      float: left;
+      border-radius: 5px;
+    }
+    #closeBtn2 {
+      background-color: #f44336;
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      float: left;
+      border-radius: 5px;
+    }
+    #closeBtn3 {
+      background-color: #f44336;
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      float: left;
+      border-radius: 5px;
+    }
+    #closeBtn4 {
+      background-color: #f44336;
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      float: left;
+      border-radius: 5px;
+    }
+  </style>
+
+  <body>
+    <main>
+      <h4>حسابي</h4>
+      <section id="home">
+        <h2 style="margin-top: 20px">
+          <img
+            src="https://cdn-icons-png.flaticon.com/128/10416/10416185.png"
+            alt="حسابي الشخصي"
+          />
+          حسابي الشخصي
+        </h2>
+        <div class="buttons-container">
+          <button
+            onclick="location.href='http://action_profile'"
+            class="button"
+          >
+            <img
+              src="https://img.icons8.com/?size=100&id=85832&format=png&color=FFFFFF"
+              alt="حسابي الشخصي"
+            />
+            حسابي الشخصي
+            <div class="star-1">
+              <svg
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                viewBox="0 0 784.11 815.53"
+                style="
+                  shape-rendering: geometricPrecision;
+                  text-rendering: geometricPrecision;
+                  image-rendering: optimizeQuality;
+                  fill-rule: evenodd;
+                  clip-rule: evenodd;
+                "
+                version="1.1"
+                xml:space="preserve"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs></defs>
+                <g id="Layer_x0020_1">
+                  <metadata id="CorelCorpID_0Corel-Layer"></metadata>
+                  <path
+                    d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"
+                    class="fil0"
+                  ></path>
+                </g>
+              </svg>
+            </div>
+            <div class="star-2">
+              <svg
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                viewBox="0 0 784.11 815.53"
+                style="
+                  shape-rendering: geometricPrecision;
+                  text-rendering: geometricPrecision;
+                  image-rendering: optimizeQuality;
+                  fill-rule: evenodd;
+                  clip-rule: evenodd;
+                "
+                version="1.1"
+                xml:space="preserve"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs></defs>
+                <g id="Layer_x0020_1">
+                  <metadata id="CorelCorpID_0Corel-Layer"></metadata>
+                  <path
+                    d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"
+                    class="fil0"
+                  ></path>
+                </g>
+              </svg>
+            </div>
+          </button>
+          <button
+            onclick="location.href='https://play.google.com/store/apps/developer?id=RAMZI+ABOUD'"
+            class="button"
+          >
+            <img
+              src="https://img.icons8.com/?size=100&id=P4HvIeR2XV11&format=png&color=FFFFFF"
+              alt="تطبيقاتنا الأخرى"
+            />
+            قيم التطبيق
+            <div class="star-1">
+              <svg
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                viewBox="0 0 784.11 815.53"
+                style="
+                  shape-rendering: geometricPrecision;
+                  text-rendering: geometricPrecision;
+                  image-rendering: optimizeQuality;
+                  fill-rule: evenodd;
+                  clip-rule: evenodd;
+                "
+                version="1.1"
+                xml:space="preserve"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs></defs>
+                <g id="Layer_x0020_1">
+                  <metadata id="CorelCorpID_0Corel-Layer"></metadata>
+                  <path
+                    d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"
+                    class="fil0"
+                  ></path>
+                </g>
+              </svg>
+            </div>
+            <div class="star-2">
+              <svg
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                viewBox="0 0 784.11 815.53"
+                style="
+                  shape-rendering: geometricPrecision;
+                  text-rendering: geometricPrecision;
+                  image-rendering: optimizeQuality;
+                  fill-rule: evenodd;
+                  clip-rule: evenodd;
+                "
+                version="1.1"
+                xml:space="preserve"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs></defs>
+                <g id="Layer_x0020_1">
+                  <metadata id="CorelCorpID_0Corel-Layer"></metadata>
+                  <path
+                    d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"
+                    class="fil0"
+                  ></path>
+                </g>
+              </svg>
+            </div>
+          </button>
+          <button
+            onclick="location.href='http://action_offices'"
+            class="button"
+          >
+            <img
+              src="https://img.icons8.com/?size=100&id=60635&format=png&color=FFFFFF"
+              alt="تواصل معنا"
+            />
+            تواصل معنا
+            <div class="star-1">
+              <svg
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                viewBox="0 0 784.11 815.53"
+                style="
+                  shape-rendering: geometricPrecision;
+                  text-rendering: geometricPrecision;
+                  image-rendering: optimizeQuality;
+                  fill-rule: evenodd;
+                  clip-rule: evenodd;
+                "
+                version="1.1"
+                xml:space="preserve"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs></defs>
+                <g id="Layer_x0020_1">
+                  <metadata id="CorelCorpID_0Corel-Layer"></metadata>
+                  <path
+                    d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"
+                    class="fil0"
+                  ></path>
+                </g>
+              </svg>
+            </div>
+            <div class="star-2">
+              <svg
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                viewBox="0 0 784.11 815.53"
+                style="
+                  shape-rendering: geometricPrecision;
+                  text-rendering: geometricPrecision;
+                  image-rendering: optimizeQuality;
+                  fill-rule: evenodd;
+                  clip-rule: evenodd;
+                "
+                version="1.1"
+                xml:space="preserve"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs></defs>
+                <g id="Layer_x0020_1">
+                  <metadata id="CorelCorpID_0Corel-Layer"></metadata>
+                  <path
+                    d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"
+                    class="fil0"
+                  ></path>
+                </g>
+              </svg>
+            </div>
+          </button>
+          <button onclick="location.href='http://action_share'" class="button">
+            <img
+              src="https://img.icons8.com/?size=100&id=hFFYmZHh1yTL&format=png&color=FFFFFF"
+              alt="شارك لتعم الفائدة"
+            />
+            شارك لتعم الفائدة
+            <div class="star-1">
+              <svg
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                viewBox="0 0 784.11 815.53"
+                style="
+                  shape-rendering: geometricPrecision;
+                  text-rendering: geometricPrecision;
+                  image-rendering: optimizeQuality;
+                  fill-rule: evenodd;
+                  clip-rule: evenodd;
+                "
+                version="1.1"
+                xml:space="preserve"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs></defs>
+                <g id="Layer_x0020_1">
+                  <metadata id="CorelCorpID_0Corel-Layer"></metadata>
+                  <path
+                    d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"
+                    class="fil0"
+                  ></path>
+                </g>
+              </svg>
+            </div>
+            <div class="star-2">
+              <svg
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                viewBox="0 0 784.11 815.53"
+                style="
+                  shape-rendering: geometricPrecision;
+                  text-rendering: geometricPrecision;
+                  image-rendering: optimizeQuality;
+                  fill-rule: evenodd;
+                  clip-rule: evenodd;
+                "
+                version="1.1"
+                xml:space="preserve"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs></defs>
+                <g id="Layer_x0020_1">
+                  <metadata id="CorelCorpID_0Corel-Layer"></metadata>
+                  <path
+                    d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"
+                    class="fil0"
+                  ></path>
+                </g>
+              </svg>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <section id="about">
+        <h2 style="margin-top: 20px">
+          <img
+            src="https://cdn-icons-png.flaticon.com/128/14644/14644998.png"
+            alt="من نحن"
+          />
+          من نحن
+        </h2>
+        <div class="about-buttons-container">
+          <button id="privacy2Button" class="button">
+            <img
+              src="https://img.icons8.com/?size=100&id=10467&format=png&color=FFFFFF"
+              alt="سياسة الخصوصية"
+            />
+            سياسة الخصوصية
+            <div class="star-1">
+              <svg
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                viewBox="0 0 784.11 815.53"
+                style="
+                  shape-rendering: geometricPrecision;
+                  text-rendering: geometricPrecision;
+                  image-rendering: optimizeQuality;
+                  fill-rule: evenodd;
+                  clip-rule: evenodd;
+                "
+                version="1.1"
+                xml:space="preserve"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs></defs>
+                <g id="Layer_x0020_1">
+                  <metadata id="CorelCorpID_0Corel-Layer"></metadata>
+                  <path
+                    d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"
+                    class="fil0"
+                  ></path>
+                </g>
+              </svg>
+            </div>
+            <div class="star-2">
+              <svg
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                viewBox="0 0 784.11 815.53"
+                style="
+                  shape-rendering: geometricPrecision;
+                  text-rendering: geometricPrecision;
+                  image-rendering: optimizeQuality;
+                  fill-rule: evenodd;
+                  clip-rule: evenodd;
+                "
+                version="1.1"
+                xml:space="preserve"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs></defs>
+                <g id="Layer_x0020_1">
+                  <metadata id="CorelCorpID_0Corel-Layer"></metadata>
+                  <path
+                    d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"
+                    class="fil0"
+                  ></path>
+                </g>
+              </svg>
+            </div>
+          </button>
+          <a id="manageAppButton" class="button" href="https://elbarakamosta-boop.github.io/arsaa/index.html" target="_blank" rel="noopener">
+            <img
+              src="https://img.icons8.com/?size=100&id=PO0v3jiOye3U&format=png&color=FFFFFF"
+              alt="إدارة التطبيق"
+            />
+           إدارة التطبيق
+            <div class="star-1">
+              <svg
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                viewBox="0 0 784.11 815.53"
+                style="
+                  shape-rendering: geometricPrecision;
+                  text-rendering: geometricPrecision;
+                  image-rendering: optimizeQuality;
+                  fill-rule: evenodd;
+                  clip-rule: evenodd;
+                "
+                version="1.1"
+                xml:space="preserve"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs></defs>
+                <g id="Layer_x0020_1">
+                  <metadata id="CorelCorpID_0Corel-Layer"></metadata>
+                  <path
+                    d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"
+                    class="fil0"
+                  ></path>
+                </g>
+              </svg>
+            </div>
+            <div class="star-2">
+              <svg
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                viewBox="0 0 784.11 815.53"
+                style="
+                  shape-rendering: geometricPrecision;
+                  text-rendering: geometricPrecision;
+                  image-rendering: optimizeQuality;
+                  fill-rule: evenodd;
+                  clip-rule: evenodd;
+                "
+                version="1.1"
+                xml:space="preserve"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs></defs>
+                <g id="Layer_x0020_1">
+                  <metadata id="CorelCorpID_0Corel-Layer"></metadata>
+                  <path
+                    d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"
+                    class="fil0"
+                  ></path>
+                </g>
+              </svg>
+            </div>
+          </a>
+          <button id="whyButton" class="button">
+            <img
+              src="https://img.icons8.com/?size=100&id=89904&format=png&color=FFFFFF"
+              alt="من نحن"
+            />
+            من نحن
+            <div class="star-1">
+              <svg
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                viewBox="0 0 784.11 815.53"
+                style="
+                  shape-rendering: geometricPrecision;
+                  text-rendering: geometricPrecision;
+                  image-rendering: optimizeQuality;
+                  fill-rule: evenodd;
+                  clip-rule: evenodd;
+                "
+                version="1.1"
+                xml:space="preserve"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs></defs>
+                <g id="Layer_x0020_1">
+                  <metadata id="CorelCorpID_0Corel-Layer"></metadata>
+                  <path
+                    d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"
+                    class="fil0"
+                  ></path>
+                </g>
+              </svg>
+            </div>
+            <div class="star-2">
+              <svg
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                viewBox="0 0 784.11 815.53"
+                style="
+                  shape-rendering: geometricPrecision;
+                  text-rendering: geometricPrecision;
+                  image-rendering: optimizeQuality;
+                  fill-rule: evenodd;
+                  clip-rule: evenodd;
+                "
+                version="1.1"
+                xml:space="preserve"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs></defs>
+                <g id="Layer_x0020_1">
+                  <metadata id="CorelCorpID_0Corel-Layer"></metadata>
+                  <path
+                    d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"
+                    class="fil0"
+                  ></path>
+                </g>
+              </svg>
+            </div>
+          </button>
+          <button id="privacyButton" class="button">
+            <img
+              src="https://img.icons8.com/?size=100&id=20891&format=png&color=FFFFFF"
+              alt="الهدف من التطبيق"
+            />
+            الهدف من التطبيق
+            <div class="star-1">
+              <svg
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                viewBox="0 0 784.11 815.53"
+                style="
+                  shape-rendering: geometricPrecision;
+                  text-rendering: geometricPrecision;
+                  image-rendering: optimizeQuality;
+                  fill-rule: evenodd;
+                  clip-rule: evenodd;
+                "
+                version="1.1"
+                xml:space="preserve"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs></defs>
+                <g id="Layer_x0020_1">
+                  <metadata id="CorelCorpID_0Corel-Layer"></metadata>
+                  <path
+                    d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"
+                    class="fil0"
+                  ></path>
+                </g>
+              </svg>
+            </div>
+            <div class="star-2">
+              <svg
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                viewBox="0 0 784.11 815.53"
+                style="
+                  shape-rendering: geometricPrecision;
+                  text-rendering: geometricPrecision;
+                  image-rendering: optimizeQuality;
+                  fill-rule: evenodd;
+                  clip-rule: evenodd;
+                "
+                version="1.1"
+                xml:space="preserve"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs></defs>
+                <g id="Layer_x0020_1">
+                  <metadata id="CorelCorpID_0Corel-Layer"></metadata>
+                  <path
+                    d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"
+                    class="fil0"
+                  ></path>
+                </g>
+              </svg>
+            </div>
+          </button>
+          <button id="purposeButton" class="button">
+            <img
+              src="https://img.icons8.com/?size=100&id=102445&format=png&color=FFFFFF"
+              alt="تعليمات و شروط الاستخدام"
+            />
+            تعليمات و شروط الاستخدام
+            <div class="star-1">
+              <svg
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                viewBox="0 0 784.11 815.53"
+                style="
+                  shape-rendering: geometricPrecision;
+                  text-rendering: geometricPrecision;
+                  image-rendering: optimizeQuality;
+                  fill-rule: evenodd;
+                  clip-rule: evenodd;
+                "
+                version="1.1"
+                xml:space="preserve"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs></defs>
+                <g id="Layer_x0020_1">
+                  <metadata id="CorelCorpID_0Corel-Layer"></metadata>
+                  <path
+                    d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"
+                    class="fil0"
+                  ></path>
+                </g>
+              </svg>
+            </div>
+            <div class="star-2">
+              <svg
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                viewBox="0 0 784.11 815.53"
+                style="
+                  shape-rendering: geometricPrecision;
+                  text-rendering: geometricPrecision;
+                  image-rendering: optimizeQuality;
+                  fill-rule: evenodd;
+                  clip-rule: evenodd;
+                "
+                version="1.1"
+                xml:space="preserve"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs></defs>
+                <g id="Layer_x0020_1">
+                  <metadata id="CorelCorpID_0Corel-Layer"></metadata>
+                  <path
+                    d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"
+                    class="fil0"
+                  ></path>
+                </g>
+              </svg>
+            </div>
+          </button>
+        </div>
+        <div class="empty-space"></div>
+
+        <h3>
+          تطبيق البركة هو منصة شاملة تهدف لدعم القضية الفلسطينية والعمل الخيري.
+        </h3>
+      </section>
+      <section id="social media sites">
+        <h2>
+          <img
+            src="https://cdn-icons-png.flaticon.com/128/12436/12436527.png"
+            alt="حسابي الشخصي"
+          />
+          مواقعنا
+        </h2>
+
+        <div class="wrapper">
+          <a
+            href="https://www.instagram.com/elbaraka03/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="icon"
+            ><i class="fa-brands fa-instagram"></i
+          ></a>
+          <a
+            href="https://www.youtube.com/@elbarakahdz"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="icon"
+            ><i class="fa-brands fa-youtube"></i
+          ></a>
+          <a
+            href="https://web.facebook.com/elbaraka03"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="icon"
+            ><i class="fa-brands fa-facebook-f"></i
+          ></a>
+          <a
+            href="https://www.tiktok.com/@elbarakahdz"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="icon"
+            ><i class="fa-brands fa-tiktok"></i
+          ></a>
+        </div>
+      </section>
+
+      <section id="social-media-sites">
+        <div class="centered-image">
+          <img
+            src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiQ-QqdRwnUVVnOk8bkrJrpWNHyHonKYQQUA6-3BOGcgcQbMs4mh1aT80MnKyruUd_5PewyoJwi-lF-IZxJh4upXS7DNn1qJCFFrOeusbv-mvkuHOOJbDTvTtUjAPx49-pRlkQQIRcaQ6IzvwFKbvQi8x6Z6ApT9GDcuxnivXrgPsY4A8kN4Xb2lepWqYk/s300/Design%20sans%20titre%20(1).png"
+            alt="رمز الشركة"
+            class="centered-image"
+          />
+        </div>
+      </section>
+
+      <div class="empty-space"></div>
+
+      <div style="direction: ltr">
+        <h5>من تطوير فريق إعلام البركة</h5>
+        <h5>الإصدار رقم 1.0.0</h5>
+        <h5>© 2025 جميع الحقوق محفوظة</h5>
+      </div>
+    </main>
+
+    <div id="pooopup" class="pooopup">
+      <div class="pooopup-content">
+        <button id="closeBtn1">إغلاق</button>
+        <footer>
+          <h7>من نحن </h7>
+          <p>
+            منظمة جزائرية دولية مستقلة تسعى أن تكون رائدة في مناصرة الشعوب
+            المظلومة والقضايا العادلة في العالم...، تحت شعار "للأرض، للقدس،
+            لكرامات الإنسان". "لن نرضى للخير بديلاً"
+          </p>
+
+          <h6>مهمتنا:</h6>
+          <p>
+            نسعى إلى ترك الأثر الطيب محاولين تحسين جودة حياة المحتاجين
+            والمظلومين على هذه الأرض من خلال تقديم الدعم الخيري والإنساني بشكل
+            فعّال ومستدام، تبنياً لقضايا الأمة، نصرة للحق محاربة لظلم..
+          </p>
+
+          <h6>الشفافية والمصداقية:</h6>
+          <p>
+            نلتزم بتحقيق أقصى درجات الشفافية والمصداقية في إدارة الموارد وتوجيه
+            الدعم، لضمان ثقة متبرعينا وشركائنا في العمل الخيري، أعمالنا مصورة
+            موجودة على المواقع أول بأول...
+          </p>
+
+          <h6>تواصل معنا:</h6>
+          <p>
+            لا تتردد في الاتصال بنا لأي استفسار أو للمشاركة في جهودنا الإنسانية
+            "البركة جسركم لنصرة إخوانكم". يمكنكم التواصل عبر البريد الإلكتروني،
+            وكذلك زيارة صفحاتنا على مواقع التواصل الاجتماعي.
+          </p>
+        </footer>
+      </div>
+    </div>
+    <script>
+      document
+        .getElementById("whyButton")
+        .addEventListener("click", function () {
+          document.getElementById("pooopup").style.display = "block";
+        });
+
+      document
+        .getElementById("closeBtn1")
+        .addEventListener("click", function () {
+          document.getElementById("pooopup").style.display = "none";
+        });
+
+      window.addEventListener("click", function (event) {
+        if (event.target === document.getElementById("pooopup")) {
+          document.getElementById("pooopup").style.display = "none";
+        }
+      });
+    </script>
+
+    <div id="pooopup2" class="pooopup">
+      <div class="pooopup-content">
+        <button id="closeBtn2">إغلاق</button>
+        <footer>
+          <h7>الهدف من تطبيق البركة</h7>
+
+          <h6>رضا الله عز وجل وخدمة القضية الإنسانية والقضايا العادلة:</h6>
+          <p>
+            يسعى التطبيق إلى أن يكون وسيلة لتحقيق رضا الله من خلال دعم القضايا
+            الإنسانية العادلة، وعلى رأسها قضية فلسطين.
+          </p>
+
+          <h6>مساعدة إخواننا في فلسطين:</h6>
+          <p>
+            يقدم التطبيق وسيلة لدعم الشعب الفلسطيني بمختلف الأشكال الممكنة، سواء
+            كانت مادية أو معنوية، حتى ولو كانت بسيطة. هذا الدعم يشمل محاربة
+            الصهاينة وأعوانهم اقتصاديًا من خلال نشر الوعي بالمقاطعة.
+          </p>
+
+          <h6>دعم ومساندة حملات المقاطعة:</h6>
+          <p>
+            يشجع التطبيق على مقاطعة المنتجات التي تدعم الكيان الصهيوني، مما
+            يساهم في إضعاف الاقتصاد الذي يمول الاحتلال. يُذكر المستخدمين بأن أي
+            جهد، مهما كان بسيطًا، له أجر عظيم عند الله.
+          </p>
+
+          <h6>تشجيع الاقتصاد المحلي والمشاريع الوطنية:</h6>
+          <p>
+            يدعو التطبيق إلى دعم المنتجات والمشاريع المحلية التي تعود بالنفع على
+            المجتمع ككل، مما يعزز الاقتصاد الوطني ويعود بالخير على الجميع، بإذن
+            الله.
+          </p>
+
+          <h6>التوعية والتثقيف:</h6>
+          <p>
+            يتضمن التطبيق نوافذ متعددة تُعرف بالجمعية وأنشطتها وإنجازاتها،
+            بالإضافة إلى نوافذ تقدم معلومات عن المعالم الفلسطينية وسلاسل
+            فيديوهات تثقيفية.
+          </p>
+          <p>
+            يحتوي التطبيق على نافذة للأسئلة التثقيفية حول القضية الفلسطينية، مما
+            يساهم في نشر الوعي وتعزيز المعرفة بالقضية المركزية للأمة.
+          </p>
+
+          <p>
+            نأمل أن يكون هذا العمل شفيعًا لنا أمام الله يوم القيامة، عندما نُسأل
+            عما قدمناه لإخواننا في فلسطين الذين اجتمع عليهم ظلم وعدوان العالم.
+          </p>
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      document
+        .getElementById("privacyButton")
+        .addEventListener("click", function () {
+          document.getElementById("pooopup2").style.display = "block";
+        });
+
+      document
+        .getElementById("closeBtn2")
+        .addEventListener("click", function () {
+          document.getElementById("pooopup2").style.display = "none";
+        });
+
+      window.addEventListener("click", function (event) {
+        if (event.target === document.getElementById("pooopup2")) {
+          document.getElementById("pooopup2").style.display = "none";
+        }
+      });
+    </script>
+
+    <div id="pooopup3" class="pooopup">
+      <div class="pooopup-content">
+        <button id="closeBtn3">إغلاق</button>
+        <footer>
+          <h7>تعليمات وشروط الاستخدام</h7>
+
+          <h6>التشغيل الأولي للتطبيق:</h6>
+          <p>
+            يعمل التطبيق بدون الحاجة للاتصال بالإنترنت بعد تحميل البيانات على
+            الجهاز في أول استخدام. لذا، تأكد من استخدام التطبيق متصلاً بالإنترنت
+            في المرة الأولى لتحميل البيانات اللازمة.
+          </p>
+
+          <h6>استخدام خاصية الباركود:</h6>
+          <p>
+            تأكد من مسح الباركود والكاميرا بشكل جيد عند استخدام خاصية الباركود
+            لضمان دقة النتائج.
+          </p>
+
+          <h6>البحث داخل التطبيق:</h6>
+          <p>
+            حاول كتابة المنتج باللغة العربية في حالة عدم ظهور النتائج عند
+            الكتابة بالإنجليزية.
+          </p>
+
+          <h6>تحديثات التطبيق:</h6>
+          <p>
+            التطبيق تحت التحديث المستمر لتجنب الأخطاء قدر الإمكان. في حالة وجود
+            أي معلومات خاطئة، يرجى التواصل معنا لإصلاحها.
+          </p>
+
+          <h6>إذا تم مقاطعة أي منتج أو شركة بشكل خاطئ:</h6>
+          <p>سيتم عمل حملة إعلانية مجانية لها داخل التطبيق كجزء من التعويض.</p>
+
+          <h6>الوظائف الاجتماعية:</h6>
+          <p>
+            يتضمن التطبيق وظائف اجتماعية مثل الدردشات والتفاعلات الاجتماعية التي
+            يمكن للمستخدمين من خلالها مشاركة معلوماتهم الشخصية.
+          </p>
+
+          <h6>البيانات الشخصية:</h6>
+          <p>
+            قد يتطلب التطبيق من المستخدمين إدخال بيانات شخصية مثل الصور الشخصية
+            أو تواريخ الميلاد.
+          </p>
+          <p>
+            يتيح التطبيق للمستخدمين خيار حذف بياناتهم الشخصية عبر رابط مخصص في
+            إعدادات ملف التعريف الشخصي.
+          </p>
+
+          <h6>نشر المحتوى:</h6>
+          <p>
+            يُمنع بشكل صارم نشر أو مشاركة أي محتوى يتضمن صورًا جنسية أو عنفًا
+            شديدًا.
+          </p>
+
+          <h6>معالجة الصور ومقاطع الفيديو:</h6>
+          <p>
+            يتم إرسال الصور ومقاطع الفيديو التي يدخلها المستخدم إلى خوادم
+            التطبيق لتمكين استرجاعها من قبل المستخدم نفسه.
+          </p>
+
+          <p>
+            نأمل أن يكون استخدامكم للتطبيق مفيداً ومثمراً، ونرحب بأي ملاحظات أو
+            اقتراحات لتطويره وتحسينه.
+          </p>
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      document
+        .getElementById("purposeButton")
+        .addEventListener("click", function () {
+          document.getElementById("pooopup3").style.display = "block";
+        });
+
+      document
+        .getElementById("closeBtn3")
+        .addEventListener("click", function () {
+          document.getElementById("pooopup3").style.display = "none";
+        });
+
+      window.addEventListener("click", function (event) {
+        if (event.target === document.getElementById("pooopup3")) {
+          document.getElementById("pooopup3").style.display = "none";
+        }
+      });
+    </script>
+
+    <div id="pooopup4" class="pooopup">
+      <div class="pooopup-content">
+        <button id="closeBtn4">إغلاق</button>
+        <footer>
+          <h7>سياسة الخصوصية والمحتوى لتطبيق البركة</h7>
+
+          <p>
+            1. يحتوي التطبيق على وظائف اجتماعية، مثل الدردشات، بهدف أن يتمكن
+            المستخدمون من مشاركة المعلومات.
+          </p>
+          <p>
+            2. وبالتالي، قد يطلب التطبيق من المستخدم إدخال بيانات شخصية مثل
+            الصور أو تاريخ الميلاد.
+          </p>
+          <p>3. يقوم التطبيق بجمع موقع المستخدم.</p>
+          <p>
+            4. يتم عرض هذه البيانات الشخصية لمستخدمي التطبيق الآخرين، ولا يتم
+            مشاركة هذه البيانات مع أي كيان آخر أو منظمة ثالثة.
+          </p>
+          <p>
+            5. يمكن للمستخدمين حذف بياناتهم الشخصية باستخدام الرابط الموجود لهذا
+            الغرض في خيارات ملف تعريف المستخدم في التطبيق.
+          </p>
+          <p>
+            6. يُحظر نشر محتوى خاص بالبالغين فقط، مثل الصور ذات المحتوى الجنسي
+            أو العنف الشديد.
+          </p>
+          <p>
+            7. تُرسل الصور ومقاطع الفيديو التي يدخلها المستخدم إلى خادم التطبيق
+            ليتم استرجاعها لاحقًا من قبل المستخدم نفسه، وذلك لتوفير الوظائف
+            المذكورة في وصف التطبيق.
+          </p>
+          <p>
+            8. نسمح لشركات الغرف الثالثة بخدمة الإعلانات وجمع بعض المعلومات
+            المجهولة عند زيارتك لتطبيقنا. يمكن لهذه الشركات استخدام معلومات
+            مجهولة مثل معرف الإعلانات الخاص بجوجل، نوع جهازك وإصداره، نشاط
+            التصفح، الموقع وبيانات تقنية أخرى تتعلق بجهازك، من أجل تقديم
+            الإعلانات.
+          </p>
+          <p>
+            9. يرجى مراجعة النص والتأكد من مطابقته لمتطلبات الخصوصية والقوانين
+            المحلية قبل استخدامه في التطبيق.
+          </p>
+        </footer>
+      </div>
+    </div>
+    <script>
+      document
+        .getElementById("privacy2Button")
+        .addEventListener("click", function () {
+          document.getElementById("pooopup4").style.display = "block";
+        });
+
+      document
+        .getElementById("closeBtn4")
+        .addEventListener("click", function () {
+          document.getElementById("pooopup4").style.display = "none";
+        });
+
+      window.addEventListener("click", function (event) {
+        if (event.target === document.getElementById("pooopup4")) {
+          document.getElementById("pooopup4").style.display = "none";
+        }
+      });
+    </script>
+  </body>
+</html>

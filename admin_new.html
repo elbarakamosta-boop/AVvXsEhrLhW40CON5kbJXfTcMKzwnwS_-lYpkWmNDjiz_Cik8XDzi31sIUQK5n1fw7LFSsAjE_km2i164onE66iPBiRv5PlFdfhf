@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - جمعية البركة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <img src="images/logo.png" alt="شعار الجمعية">
+                <h1>جمعية البركة للعمل الخيري والانساني</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="admin.html" class="active">لوحة التحكم</a></li>
+                    <li><a href="#">تسجيل خروج</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="sheet-buttons">
+                <button class="stat-btn" id="toggleStatsBtn" type="button">
+                    <i class="fas fa-chart-bar"></i> الإحصائيات
+                </button>
+                <button class="sheet-btn" onclick="loadSheet('المنخرطين')">
+                    <i class="fas fa-users"></i> المنخرطين
+                </button>
+                <button class="sheet-btn" onclick="loadSheet('السائقين')">
+                    <i class="fas fa-truck"></i> السائقين
+                </button>
+                <button class="sheet-btn" onclick="loadSheet('المؤسسات')">
+                    <i class="fas fa-building"></i> المؤسسات
+                </button>
+                <button class="sheet-btn" onclick="loadSheet('المعوزين')">
+                    <i class="fas fa-hands-helping"></i> المعوزين
+                </button>
+                <button class="sheet-btn" onclick="loadSheet('المتصلين')">
+                    <i class="fas fa-phone"></i> المتصلين
+                </button>
+            </div>
+
+            <!-- نموذج الإضافة -->
+            <div class="form-section">
+                <h3 id="formTitle"></h3>
+                <div id="formContainer" class="form-container"></div>
+                <button id="addBtn" class="sheet-btn" onclick="addRow()" style="display: none;">
+                    <i class="fas fa-plus"></i> إضافة
+                </button>
+            </div>
+
+            <!-- جدول البيانات -->
+            <div class="table-container">
+                <div class="table-actions" style="margin: 20px;">
+                    <div class="search-container">
+                        <input type="text" id="searchInput" placeholder="ابحث في الجدول..." onkeyup="searchTable()">
+                        <button class="sheet-btn" onclick="searchTable()">
+                            <i class="fas fa-search"></i> بحث
+                        </button>
+                    </div>
+                    <button class="export-btn" onclick="window.print()">
+                        <i class="fas fa-print"></i> طباعة الجدول
+                    </button>
+                </div>
+                <table id="dataTable">
+                    <thead id="tableHead"></thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- قسم الإحصائيات -->
+        <div id="statsSection" style="display: none; margin: 30px 20px 0; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+            <h2 style="text-align: center; color: #026e3a; margin-bottom: 20px;">إحصائيات</h2>
+        </div>
+
+        <footer class="site-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>معلومات التواصل</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> العنوان: حي العرصة بالقرب من مسجد عثمان بن عفان</p>
+                    <p><i class="fas fa-phone"></i> الهاتف: 0660210500</p>
+                    <p><i class="fas fa-envelope"></i> البريد الإلكتروني: elbarakamosta@gmail.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>تابعنا على</h4>
+                    <div class="social-links">
+                        <a href="https://web.facebook.com/elbaraka.mostaganem" class="social-icon"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/elbaraka.mostaganem" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@elbarakahdz" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 جميع الحقوق محفوظة - جمعية البركة للعمل الخيري والانساني</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // ---------------- إعدادات ----------------
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycby_nb2K4vvKSSGf-rIzoC4piG7rCajELDVAN-CxQQL0FlSBcWwctobNNlH6fRcP9qOo/exec";
+        const DEBUG = true;
+        let currentSheet = "";
+        let currentHeaders = [];
+
+        // ---------------- دالات مساعدة ----------------
+        function debugLog(...args) {
+            if (DEBUG) console.log(...args);
+        }
+
+        function showAlert(message, type = 'info') {
+            // تنفيذ وظيفة التنبيهات
+            alert(message);
+        }
+
+        function showLoading() {
+            const body = document.getElementById("tableBody");
+            body.innerHTML = "<tr><td colspan='10' class='loading'><div class='spinner'></div> جاري التحميل...</td></tr>";
+        }
+
+        // ---------------- إعادة تعيين واجهة المستخدم ----------------
+        function resetUI() {
+            // إعادة إظهار جميع العناصر المخفية
+            const statsSection = document.getElementById('statsSection');
+            const tableActions = document.querySelector('.table-actions');
+            const dataTable = document.getElementById('dataTable');
+            const formSection = document.querySelector('.form-section');
+            
+            if (statsSection) statsSection.style.display = 'none';
+            if (tableActions) tableActions.style.display = '';
+            if (dataTable) dataTable.style.display = '';
+            if (formSection) formSection.style.display = '';
+        }
+
+        // ---------------- تحميل الجدول ----------------
+        function loadSheet(sheetName) {
+            // إعادة تعيين واجهة المستخدم عند تغيير الجدول
+            resetUI();
+            
+            currentSheet = sheetName;
+            showLoading();
+            
+            // تحديث عنوان النموذج
+            document.getElementById('formTitle').textContent = `إضافة ${sheetName}`;
+            
+            // تحميل حقول النموذج المناسبة
+            loadForm(sheetName);
+            
+            // إظهار زر الإضافة
+            document.getElementById('addBtn').style.display = 'inline-block';
+            
+            // جلب البيانات من الخادم
+            const body = document.getElementById("tableBody");
+            const url = `${WEB_APP_URL}?sheet=${encodeURIComponent(sheetName)}`;
+            
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if (data && data.status === 'success') {
+                        displayData(data);
+                    } else {
+                        throw new Error(data?.message || 'فشل في تحميل البيانات');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    body.innerHTML = `<tr><td colspan='10' class='error'>خطأ في تحميل البيانات: ${error.message}</td></tr>`;
+                });
+        }
+
+        // ---------------- عرض البيانات ----------------
+        function displayData(response) {
+            const head = document.getElementById("tableHead");
+            const body = document.getElementById("tableBody");
+            head.innerHTML = "";
+            body.innerHTML = "";
+
+            if (!response || !response.data || response.data.length === 0) {
+                body.innerHTML = "<tr><td colspan='10'>لا توجد بيانات</td></tr>";
+                return;
+            }
+
+            // نفترض أن الصف الأول يحتوي على رؤوس
+            currentHeaders = response.data[0].rowData || [];
+
+            // إنشاء رؤوس الجدول
+            let headersHTML = "<tr><th>#</th>";
+            currentHeaders.forEach(h => headersHTML += `<th>${h}</th>`);
+            headersHTML += "<th>الإجراءات</th></tr>";
+            head.innerHTML = headersHTML;
+
+            // إضافة صفوف البيانات
+            response.data.slice(1).forEach((row, index) => {
+                const rowId = row.rowId || index + 1;
+                const cells = row.rowData || [];
+                let tr = `<tr data-row-id="${rowId}" data-row-index="${index}"><td>${index + 1}</td>`;
+
+                cells.forEach((cell, cellIndex) => {
+                    tr += `<td class="editable" data-col-index="${cellIndex}">${cell || ''}</td>`;
+                });
+
+                tr += `
+                    <td class="actions">
+                        <button class="edit-btn" onclick="editRow(this)" title="تعديل"><i class="fas fa-edit"></i></button>
+                        <button class="delete-btn" onclick="deleteRow('${rowId}')" title="حذف"><i class="fas fa-trash"></i></button>
+                        <button class="save-btn" onclick="saveRow(this)" style="display:none;" title="حفظ"><i class="fas fa-save"></i></button>
+                        <button class="cancel-btn" onclick="cancelEdit(this)" style="display:none;" title="إلغاء"><i class="fas fa-times"></i></button>
+                    </td>
+                </tr>`;
+
+                body.innerHTML += tr;
+            });
+        }
+
+        // ---------------- تحميل حقول النموذج ----------------
+        function loadForm(sheetName) {
+            const form = document.getElementById("formContainer");
+            form.innerHTML = "";
+            let fields = [];
+            
+            switch (sheetName) {
+                case "السائقين":
+                    fields = ["رقم هاتف السائق","السائق","رقم هاتف المسؤول","مسؤول البلدية","البلدية","ملاحظة"];
+                    break;
+                case "المنخرطين":
+                    fields = ["الإسم واللقب","تاريخ ومكان الميلاد","رقم الهاتف","عنوان السكن","الحالة الاجتماعية","ملاحظة"];
+                    break;
+                case "المؤسسات":
+                    fields = ["الفئة","اسم المؤسسة","رقم الهاتف","ملاحظة"];
+                    break;
+                case "المعوزين":
+                    fields = ["الإسم و اللقب","رقم الهاتف","عنوان السكن","الصفة و عدد الأولاد","ملاحظة"];
+                    break;
+                case "المتصلين":
+                    fields = ["الإسم و اللقب","رقم الهاتف","ملاحظة"];
+                    break;
+                default:
+                    fields = [];
+            }
+            
+            fields.forEach((field, index) => {
+                form.innerHTML += `
+                    <div class="form-group">
+                        <label>${field}</label>
+                        <input type="text" id="field${index}" placeholder="${field}">
+                    </div>`;
+            });
+        }
+
+        // ---------------- إضافة صف جديد ----------------
+        function addRow() {
+            const form = document.getElementById("formContainer");
+            const inputs = form.querySelectorAll('input');
+            const values = Array.from(inputs).map(input => input.value.trim());
+            
+            // التحقق من الحقول المطلوبة
+            if (values.some(value => !value)) {
+                return showAlert('الرجاء ملء جميع الحقول المطلوبة', 'error');
+            }
+            
+            // إرسال البيانات إلى الخادم
+            const url = `${WEB_APP_URL}?action=add&sheet=${encodeURIComponent(currentSheet)}&values=${encodeURIComponent(JSON.stringify(values))}`;
+            
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if (data && data.status === 'success') {
+                        showAlert('تمت الإضافة بنجاح', 'success');
+                        loadSheet(currentSheet); // إعادة تحميل الجدول
+                        // مسح حقول النموذج
+                        inputs.forEach(input => input.value = '');
+                    } else {
+                        throw new Error(data?.message || 'فشل في إضافة البيانات');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showAlert(`خطأ في الإضافة: ${error.message}`, 'error');
+                });
+        }
+
+        // ---------------- تحرير صف ----------------
+        function editRow(button) {
+            const row = button.closest('tr');
+            const cells = row.querySelectorAll('.editable');
+            
+            // حفظ القيم الأصلية
+            row.originalValues = Array.from(cells).map(cell => cell.textContent);
+            
+            // جعل الخلايا قابلة للتحرير
+            cells.forEach(cell => {
+                cell.contentEditable = true;
+                cell.classList.add('editing');
+            });
+            
+            // تبديل الأزرار
+            row.querySelector('.edit-btn').style.display = 'none';
+            row.querySelector('.delete-btn').style.display = 'none';
+            row.querySelector('.save-btn').style.display = 'inline-block';
+            row.querySelector('.cancel-btn').style.display = 'inline-block';
+        }
+
+        // ---------------- حفظ التعديلات ----------------
+        function saveRow(button) {
+            const row = button.closest('tr');
+            const rowId = row.dataset.rowId;
+            const cells = row.querySelectorAll('.editable');
+            const values = Array.from(cells).map(cell => cell.textContent.trim());
+            
+            // إرسال التحديث إلى الخادم
+            const url = `${WEB_APP_URL}?action=update&sheet=${encodeURIComponent(currentSheet)}&rowId=${encodeURIComponent(rowId)}&values=${encodeURIComponent(JSON.stringify(values))}`;
+            
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if (data && data.status === 'success') {
+                        showAlert('تم التحديث بنجاح', 'success');
+                        
+                        // إيقاف وضع التحرير
+                        cells.forEach(cell => {
+                            cell.contentEditable = false;
+                            cell.classList.remove('editing');
+                        });
+                        
+                        // إعادة تعيين الأزرار
+                        row.querySelector('.edit-btn').style.display = 'inline-block';
+                        row.querySelector('.delete-btn').style.display = 'inline-block';
+                        row.querySelector('.save-btn').style.display = 'none';
+                        row.querySelector('.cancel-btn').style.display = 'none';
+                    } else {
+                        throw new Error(data?.message || 'فشل في تحديث البيانات');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showAlert(`خطأ في التحديث: ${error.message}`, 'error');
+                });
+        }
+
+        // ---------------- إلغاء التحرير ----------------
+        function cancelEdit(button) {
+            const row = button.closest('tr');
+            const cells = row.querySelectorAll('.editable');
+            
+            // استعادة القيم الأصلية
+            if (row.originalValues) {
+                cells.forEach((cell, index) => {
+                    cell.textContent = row.originalValues[index];
+                    cell.contentEditable = false;
+                    cell.classList.remove('editing');
+                });
+            }
+            
+            // إعادة تعيين الأزرار
+            row.querySelector('.edit-btn').style.display = 'inline-block';
+            row.querySelector('.delete-btn').style.display = 'inline-block';
+            row.querySelector('.save-btn').style.display = 'none';
+            row.querySelector('.cancel-btn').style.display = 'none';
+        }
+
+        // ---------------- حذف صف ----------------
+        function deleteRow(rowId) {
+            if (!confirm('هل أنت متأكد من حذف هذا السجل؟')) {
+                return;
+            }
+            
+            const url = `${WEB_APP_URL}?action=delete&sheet=${encodeURIComponent(currentSheet)}&rowId=${encodeURIComponent(rowId)}`;
+            
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if (data && data.status === 'success') {
+                        showAlert('تم الحذف بنجاح', 'success');
+                        loadSheet(currentSheet); // إعادة تحميل الجدول
+                    } else {
+                        throw new Error(data?.message || 'فشل في حذف البيانات');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showAlert(`خطأ في الحذف: ${error.message}`, 'error');
+                });
+        }
+
+        // ---------------- بحث في الجدول ----------------
+        function searchTable() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toUpperCase();
+            const table = document.getElementById('dataTable');
+            const tr = table.getElementsByTagName('tr');
+
+            for (let i = 1; i < tr.length; i++) {
+                let found = false;
+                const td = tr[i].getElementsByTagName('td');
+                
+                for (let j = 0; j < td.length; j++) {
+                    const cell = td[j];
+                    if (cell) {
+                        const txtValue = cell.textContent || cell.innerText;
+                        if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                            found = true;
+                            break;
+                        }
+                    }
+                }
+                
+                tr[i].style.display = found ? '' : 'none';
+            }
+        }
+
+        // ---------------- تفعيل زر الإحصائيات ----------------
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleStatsBtn = document.getElementById('toggleStatsBtn');
+            
+            if (toggleStatsBtn) {
+                toggleStatsBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const statsSection = document.getElementById('statsSection');
+                    const tableActions = document.querySelector('.table-actions');
+                    const dataTable = document.getElementById('dataTable');
+                    const formSection = document.querySelector('.form-section');
+                    
+                    if (statsSection.style.display === 'none' || !statsSection.style.display) {
+                        // إظهار قسم الإحصائيات وإخفاء العناصر الأخرى
+                        statsSection.style.display = 'block';
+                        if (tableActions) tableActions.style.display = 'none';
+                        if (dataTable) dataTable.style.display = 'none';
+                        if (formSection) formSection.style.display = 'none';
+                        
+                        // تحريك الصفحة للأسفل لعرض قسم الإحصائيات
+                        statsSection.scrollIntoView({ behavior: 'smooth' });
+                    } else {
+                        // إخفاء قسم الإحصائيات وإظهار العناصر الأخرى
+                        resetUI();
+                    }
+                });
+            }
+            
+            // تحميل الجدول الافتراضي
+            loadSheet('المنخرطين');
+        });
+    </script>
+</body>
+</html>
