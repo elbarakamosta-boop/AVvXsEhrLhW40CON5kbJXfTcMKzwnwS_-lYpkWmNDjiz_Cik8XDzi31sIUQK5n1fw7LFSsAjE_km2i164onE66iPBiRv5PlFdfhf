@@ -54,11 +54,11 @@ const users = [
         id: 6,
         username: 'i3lam',
         password: 'I3lam123',
-        name: 'أمانة الإعلام',
+        name: 'لحمر أنس عبد القادر',
         position: 'مسؤول الإعلام',
         email: 'i3lam@elbaraka.com',
         avatar: 'images/profiles/6.png',
-        role: 'i3lam'
+        role: 'raees'
     },
     {
         id: 7,
